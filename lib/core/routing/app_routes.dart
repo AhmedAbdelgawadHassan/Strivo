@@ -18,4 +18,5 @@ abstract class AppRoutes {
   static const bodyMeasurements = '/bodyMeasurements';
   static const reviewProfile='/reviewProfile';
   static const fitnessGoal='/fitnessGoal';
+  static const root='/root';
 }

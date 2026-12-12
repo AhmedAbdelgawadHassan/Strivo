@@ -8,7 +8,6 @@ import 'package:strivo/core/services/shared_preferences_singleton.dart';
 import 'package:strivo/core/utils/app_assets.dart';
 import 'package:strivo/core/utils/constants.dart';
 import 'package:strivo/features/fitnessProfileSetup/presentation/manager/cubits/user_profile_cubit.dart';
-import 'package:strivo/test_view.dart';
 
 
 class SplashView extends StatefulWidget {
@@ -26,7 +25,7 @@ class _SplashViewState extends State<SplashView> {
     _navigateToNextScreen();
   }
 Future<void> _navigateToNextScreen() async {
-  await Future.delayed(const Duration(seconds: 3));
+  await Future.delayed(const Duration(seconds: 2));
   if (!mounted) return;
 
   // 1) الـ Onboarding
@@ -55,7 +54,7 @@ Future<void> _navigateToNextScreen() async {
   }
 
   if (profileCubit.state.hasCompletedProfile) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => TestView(),));
+    context.go(AppRoutes.root);
   } else {
     context.go(AppRoutes.genderSelectionView);
   }

@@ -11,8 +11,10 @@ import 'package:strivo/features/fitnessProfileSetup/presentation/views/body_meas
 import 'package:strivo/features/fitnessProfileSetup/presentation/views/fitness_goal_view.dart';
 import 'package:strivo/features/fitnessProfileSetup/presentation/views/gender_selection_view.dart';
 import 'package:strivo/features/fitnessProfileSetup/presentation/views/review_profile_view.dart';
+import 'package:strivo/features/home/presentation/views/home_view.dart';
 import 'package:strivo/features/onboarding/presentation/views/onbaording_view.dart';
 import 'package:strivo/features/onboarding/presentation/views/splash_view.dart';
+import 'package:strivo/root.dart';
 
 
 class AppRouter {
@@ -72,6 +74,14 @@ class AppRouter {
           GoRoute(
             path: AppRoutes.activityLevelView,
             builder: (context, state) => const ActivityLevelView(),
+          ),
+           GoRoute(
+            path: AppRoutes.root,
+            builder: (context, state) => const Root(),
+          ),
+           GoRoute(
+            path: AppRoutes.home,
+            builder: (context, state) => const HomeView(),
           ),
         ],
       ),

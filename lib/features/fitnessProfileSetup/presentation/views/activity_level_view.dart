@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:strivo/core/routing/app_routes.dart';
 import 'package:strivo/core/utils/app_colors.dart';
 import 'package:strivo/core/utils/app_sizes.dart';
 import 'package:strivo/features/fitnessProfileSetup/data/models/activity_level_model.dart';
@@ -10,7 +12,6 @@ import 'package:strivo/features/fitnessProfileSetup/presentation/manager/cubits/
 import 'package:strivo/features/fitnessProfileSetup/presentation/views/widgets/activity_level_item.dart';
 import 'package:strivo/features/fitnessProfileSetup/presentation/views/widgets/continue_button.dart';
 import 'package:strivo/features/fitnessProfileSetup/presentation/views/widgets/setup_progress_indicator.dart';
-import 'package:strivo/test_view.dart';
 
 class ActivityLevelView extends StatelessWidget {
   const ActivityLevelView({super.key});
@@ -51,7 +52,7 @@ class ActivityLevelView extends StatelessWidget {
         if (state.saved) {
           // 1) سلّم البيانات للـ cubit العام (للـ Home)
           context.read<UserProfileCubit>().setProfile(state.profile);
-         Navigator.push(context, MaterialPageRoute(builder: (context) => TestView(),));
+         context.go(AppRoutes.root);
 
         } else if (state.error != null) {
           ScaffoldMessenger.of(context).showSnackBar(
